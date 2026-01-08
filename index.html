@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberLearn | Cybersecurity Simplified</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles & Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-black: #000000;
+            --deep-black: #0a0a0a;
+            --glow-white: #ffffff;
+            --glow-effect: 0 0 3px #fff, 0 0 6px #fff;
+            --light-gray: #f5f5f5;
+            --medium-gray: #cccccc;
+            --dark-gray: #333333;
+            --accent-border: 1px solid rgba(255, 255, 255, 0.2);
+            --transition: all 0.3s ease;
+            --border-radius: 8px;
+            --section-spacing: 4rem 0;
+            --container-padding: 0 5%;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--primary-black);
+            color: var(--light-gray);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--container-padding);
+        }
+
+        section {
+            padding: var(--section-spacing);
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 4px rgba(255,255,255,0.25);
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, rgba(255,255,255,1) 0%, rgba(0,0,0,0) 100%);
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            margin-top: 2rem;
+            color: var(--glow-white);
+        }
+
+        h4 {
+            font-size: 1.4rem;
+            color: var(--medium-gray);
+        }
+
+        p {
+            margin-bottom: 1.2rem;
+            font-size: 1.1rem;
+        }
+
+        a {
+            color: var(--glow-white);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover {
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+        }
+
+        .lead {
+            font-size: 1.3rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+        }
+
+        .bold {
+            font-weight: 700;
+        }
+
+        .medium {
+            font-weight: 500;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            border-bottom: var(--accent-border);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            text-shadow: var(--glow-effect);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 2rem;
+        }
+
+        nav ul li a {
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--glow-white);
+            box-shadow: 0 0 5px var(--glow-white);
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--glow-white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.7)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></svg>');
+            margin-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: transparent;
+            color: var(--glow-white);
+            padding: 0.8rem 2rem;
+            border: 2px solid var(--glow-white);
+            border-radius: var(--border-radius);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 2rem;
+            transition: var(--transition);
+            box-shadow: 0 0 6px rgba(255, 255, 255, 0.2);
+        }
+
+        .cta-button:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+            transform: translateY(-3px);
+        }
+
+        /* Core Domains Section */
+        .domains-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .domain-card {
+            background-color: var(--deep-black);
+            border: var(--accent-border);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .domain-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(255, 255, 255, 0.03);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .domain-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--glow-white);
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Tools Section */
+        .tools-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            border-bottom: var(--accent-border);
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--medium-gray);
+            padding: 1rem 1.5rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab-btn:hover {
+            color: var(--glow-white);
+        }
+
+        .tab-btn.active {
+            color: var(--glow-white);
+            border-bottom: 3px solid var(--glow-white);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+
+        .tab-content {
+            display: none;
+            padding: 2rem 0;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .tool-category {
+            margin-bottom: 2.5rem;
+        }
+
+        .tool-category h4 {
+            margin-bottom: 1rem;
+            color: var(--glow-white);
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+        }
+
+        .tool-list {
+            list-style: none;
+            padding-left: 1.5rem;
+        }
+
+        .tool-list li {
+            margin-bottom: 0.8rem;
+            position: relative;
+        }
+
+        .tool-list li::before {
+            content: '▸';
+            position: absolute;
+            left: -1.5rem;
+            color: var(--glow-white);
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Learning Path Section */
+        .path-container {
+            position: relative;
+            margin: 3rem 0;
+        }
+
+        .path-container::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 5px rgba(255, 255, 255, 0.1);
+        }
+
+        .path-step {
+            display: flex;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--deep-black);
+            border: 2px solid var(--glow-white);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-right: 2rem;
+            flex-shrink: 0;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+
+        .step-content {
+            background-color: var(--deep-black);
+            border: var(--accent-border);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            flex-grow: 1;
+        }
+
+        /* Resources Section */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .resource-card {
+            background-color: var(--deep-black);
+            border: var(--accent-border);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .resource-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--glow-white);
+        }
+
+        /* About Section */
+        .about-container {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 3px solid var(--glow-white);
+            box-shadow: 0 0 8px rgba(255,255,255,0.1);
+            background-color: var(--dark-gray);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 5rem;
+            flex-shrink: 0;
+        }
+
+        .signature {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: var(--accent-border);
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Get Started Box */
+        .get-started-box {
+            background-color: var(--deep-black);
+            border: var(--accent-border);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin: 3rem 0;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
+        }
+
+        .get-started-box h3 {
+            margin-top: 0;
+        }
+
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 200px;
+            margin: 0 1rem 1rem 0;
+            text-align: center;
+        }
+
+        .step-number-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid var(--glow-white);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 1rem;
+            font-weight: 700;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--deep-black);
+            border-top: var(--accent-border);
+            padding: 3rem 0 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .community-invitation {
+            text-align: center;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-top: var(--accent-border);
+            border-bottom: var(--accent-border);
+            font-style: italic;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: var(--accent-border);
+            color: var(--medium-gray);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            h2 {
+                font-size: 2.2rem;
+            }
+            
+            .about-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav ul {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: rgba(0, 0, 0, 0.95);
+                flex-direction: column;
+                align-items: center;
+                padding: 2rem 0;
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: var(--transition);
+                border-bottom: var(--accent-border);
+            }
+            
+            nav ul.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            
+            nav ul li {
+                margin: 1rem 0;
+            }
+            
+            h1 {
+                font-size: 2.3rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .domains-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            
+            .path-container::before {
+                left: 25px;
+            }
+            
+            .step-number {
+                width: 50px;
+                height: 50px;
+                margin-right: 1.5rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .hero {
+                margin-top: 70px;
+            }
+            
+            .tools-tabs {
+                justify-content: center;
+            }
+            
+            .tab-btn {
+                padding: 0.8rem 1rem;
+                font-size: 0.8rem;
+            }
+            
+            .step {
+                min-width: 100%;
+                margin-bottom: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">CyberLearn</div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#basics">Cybersecurity Basics</a></li>
+                    <li><a href="#domains">Core Domains</a></li>
+                    <li><a href="#tools">Tools & Software</a></li>
+                    <li><a href="#learning">Learning Path</a></li>
+                    <li><a href="#resources">Resources</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Cybersecurity explained simply, practiced ethically</h1>
+                <p class="lead">Learn the foundations, explore tools, and stay safe online. A comprehensive learning platform built by a cybersecurity student for students.</p>
+                <a href="#basics" class="cta-button">Start Learning Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cybersecurity Basics -->
+    <section id="basics">
+        <div class="container">
+            <h2>Cybersecurity Basics</h2>
+            <div class="lead">
+                <p>Cybersecurity is the practice of protecting systems, networks, and data from digital attacks, unauthorized access, and damage. It's not just about technology—it's about understanding how our digital world works and how to defend it ethically.</p>
+            </div>
+            
+            <h3>Understanding the Digital Defense Mindset</h3>
+            <p>At its core, cybersecurity is about adopting a defensive mindset. Imagine your digital life as a house. You lock doors, install alarms, and maybe even have security cameras. Cybersecurity applies similar principles to your digital presence: strong passwords (locks), firewalls (alarms), and monitoring tools (cameras).</p>
+            
+            <p>The digital landscape is constantly evolving, with new threats emerging daily. Cybersecurity professionals work to stay ahead of these threats by understanding how attackers think and building defenses before vulnerabilities can be exploited. This field requires continuous learning and adaptation.</p>
+            
+            <h3>The CIA Triad: Foundation of Security</h3>
+            <p>All cybersecurity measures aim to protect three fundamental principles:</p>
+            <p><span class="bold">Confidentiality:</span> Ensuring that information is accessible only to those authorized to access it. This is about privacy and preventing unauthorized disclosure.</p>
+            <p><span class="bold">Integrity:</span> Maintaining the accuracy and completeness of data and systems. This means protecting information from being modified by unauthorized parties.</p>
+            <p><span class="bold">Availability:</span> Ensuring that systems and data are accessible when needed by authorized users. This involves protecting against disruptions and maintaining reliable access.</p>
+            
+            <h3>Ethical Foundations</h3>
+            <p>Learning cybersecurity comes with ethical responsibility. The same knowledge that can protect systems can also be misused. Ethical cybersecurity professionals use their skills to defend, not attack; to protect privacy, not violate it; and to report vulnerabilities responsibly rather than exploit them.</p>
+            
+            <div class="get-started-box">
+                <h3>How to Start Today</h3>
+                <p>Beginning your cybersecurity journey doesn't require advanced technical skills—just curiosity and an ethical approach. Follow these three steps to build your foundation:</p>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number-circle">1</div>
+                        <h4>Learn Basic Concepts</h4>
+                        <p>Start with networking fundamentals, understand how data moves across the internet, and learn basic security terminology.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number-circle">2</div>
+                        <h4>Set Up a Safe Lab</h4>
+                        <p>Create a virtual environment using free tools like VirtualBox to practice safely without risking real systems.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number-circle">3</div>
+                        <h4>Join a Learning Platform</h4>
+                        <p>Sign up for beginner-friendly platforms like TryHackMe or PortSwigger Academy to start guided learning.</p>
+                    </div>
+                </div>
+                <p style="margin-top: 1.5rem; font-style: italic; border-left: 3px solid var(--glow-white); padding-left: 1rem;">
+                    Threat awareness insight: Most attacks succeed not through technical brilliance, but by exploiting basic human oversight—always verify before you trust.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Domains -->
+    <section id="domains" style="background-color: var(--deep-black);">
+        <div class="container">
+            <h2>Core Domains</h2>
+            <p class="lead">Cybersecurity is a broad field divided into specialized domains. Each focuses on protecting different aspects of digital systems while sharing common principles.</p>
+            
+            <div class="domains-grid">
+                <div class="domain-card">
+                    <div class="domain-icon"><i class="fas fa-network-wired"></i></div>
+                    <h3>Network Security</h3>
+                    <p>Protecting data as it travels across networks. Involves firewalls, intrusion detection systems, VPNs, and secure network architecture to prevent unauthorized access and data interception.</p>
+                </div>
+                
+                <div class="domain-card">
+                    <div class="domain-icon"><i class="fas fa-code"></i></div>
+                    <h3>Web Security</h3>
+                    <p>Securing websites and web applications from attacks like SQL injection, cross-site scripting (XSS), and authentication bypass. Focuses on the OWASP Top 10 vulnerabilities and their defenses.</p>
+                </div>
+                
+                <div class="domain-card">
+                    <div class="domain-icon"><i class="fas fa-cloud"></i></div>
+                    <h3>Cloud Security</h3>
+                    <p>Protecting data, applications, and infrastructure in cloud environments. Involves understanding shared responsibility models, identity management, and secure cloud configuration.</p>
+                </div>
+                
+                <div class="domain-card">
+                    <div class="domain-icon"><i class="fas fa-bug"></i></div>
+                    <h3>Malware Analysis</h3>
+                    <p>Studying malicious software to understand how it works, how to detect it, and how to defend against it. Includes analysis of viruses, worms, trojans, ransomware, and other malicious code.</p>
+                </div>
+                
+                <div class="domain-card">
+                    <div class="domain-icon"><i class="fas fa-lock"></i></div>
+                    <h3>Cryptography</h3>
+                    <p>The science of secure communication in the presence of adversaries. Involves encryption algorithms, digital signatures, hash functions, and cryptographic protocols that underpin modern security.</p>
+                </div>
+                
+                <div class="domain-card">
+                    <div class="domain-icon"><i class="fas fa-desktop"></i></div>
+                    <h3>OS Security</h3>
+                    <p>Securing operating systems through proper configuration, patch management, user privilege controls, and system hardening techniques for Windows, Linux, and other platforms.</p>
+                </div>
+                
+                <div class="domain-card">
+                    <div class="domain-icon"><i class="fas fa-search"></i></div>
+                    <h3>Forensics</h3>
+                    <p>Investigating digital devices and networks after security incidents to determine what happened, how it happened, and who was responsible. Preserves evidence while maintaining legal integrity.</p>
+                </div>
+                
+                <div class="domain-card">
+                    <div class="domain-icon"><i class="fas fa-user-secret"></i></div>
+                    <h3>Ethical Hacking</h3>
+                    <p>Authorized testing of systems to identify vulnerabilities before malicious actors can exploit them. Follows strict ethical guidelines and legal boundaries to improve security.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools Section -->
+    <section id="tools">
+        <div class="container">
+            <h2>Tools & Software</h2>
+            <p class="lead">The right tools help security professionals analyze, test, and defend systems. Always use these tools ethically and only in environments you own or have explicit permission to test.</p>
+            
+            <div class="tools-tabs">
+                <button class="tab-btn active" data-tab="network-tools">Network Tools</button>
+                <button class="tab-btn" data-tab="web-tools">Web Tools</button>
+                <button class="tab-btn" data-tab="os-tools">OS Tools</button>
+                <button class="tab-btn" data-tab="forensics-tools">Forensics</button>
+                <button class="tab-btn" data-tab="wireless-tools">Wireless</button>
+                <button class="tab-btn" data-tab="osint-tools">OSINT</button>
+            </div>
+            
+            <div class="tab-content active" id="network-tools">
+                <div class="tool-category">
+                    <h4>Network Scanners & Mappers</h4>
+                    <ul class="tool-list">
+                        <li><span class="bold">Nmap:</span> The most powerful network discovery and security auditing tool. Used to discover hosts, services, open ports, and operating systems on a network.</li>
+                        <li><span class="bold">Masscan:</span> Extremely fast port scanner that can scan the entire internet in under 6 minutes. Useful for large-scale network surveys.</li>
+                        <li><span class="bold">Angry IP Scanner:</span> Lightweight cross-platform scanner that pings each IP address to check if it's alive, then optionally resolves hostname and scans ports.</li>
+                    </ul>
+                </div>
+                
+                <div class="tool-category">
+                    <h4>Packet Analyzers</h4>
+                    <ul class="tool-list">
+                        <li><span class="bold">Wireshark:</span> The world's foremost network protocol analyzer. Lets you capture and interactively browse the traffic running on a computer network.</li>
+                        <li><span class="bold">Tcpdump:</span> Command-line packet analyzer that displays TCP/IP and other packets being transmitted or received over a network.</li>
+                        <li><span class="bold">Snort:</span> Open-source intrusion prevention system capable of real-time traffic analysis and packet logging.</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="web-tools">
+                <div class="tool-category">
+                    <h4>Web Vulnerability Scanners</h4>
+                    <ul class="tool-list">
+                        <li><span class="bold">Burp Suite:</span> Comprehensive platform for web security testing with tools for scanning, crawling, intruder attacks, and repeater functions.</li>
+                        <li><span class="bold">OWASP ZAP:</span> Open-source web application security scanner designed to find security vulnerabilities during development and testing phases.</li>
+                        <li><span class="bold">Nikto:</span> Open-source web server scanner that tests for dangerous files/CGIs, outdated server software, and other problems.</li>
+                    </ul>
+                </div>
+                
+                <div class="tool-category">
+                    <h4>Proxy & Interception Tools</h4>
+                    <ul class="tool-list">
+                        <li><span class="bold">Burp Suite Proxy:</span> Intercepting proxy that lets you inspect and modify traffic between your browser and target applications.</li>
+                        <li><span class="bold">Fiddler:</span> Web debugging proxy that logs all HTTP(S) traffic between your computer and the internet.</li>
+                        <li><span class="bold">mitmproxy:</span> Interactive TLS-capable intercepting HTTP proxy for penetration testers and software developers.</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="os-tools">
+                <div class="tool-category">
+                    <h4>System Security Tools</h4>
+                    <ul class="tool-list">
+                        <li><span class="bold">Sysinternals Suite:</span> Collection of advanced system utilities for Windows that help manage, diagnose, troubleshoot, and monitor systems.</li>
+                        <li><span class="bold">Lynis:</span> Security auditing tool for Unix-based systems that performs in-depth security scanning and hardening.</li>
+                        <li><span class="bold">ClamAV:</span> Open-source antivirus engine for detecting trojans, viruses, malware, and other malicious threats.</li>
+                    </ul>
+                </div>
+                
+                <div class="tool-category">
+                    <h4>Password & Authentication Tools</h4>
+                    <ul class="tool-list">
+                        <li><span class="bold">John the Ripper:</span> Fast password cracker originally for Unix but now available for many platforms, useful for testing password strength.</li>
+                        <li><span class="bold">Hashcat:</span> Advanced password recovery tool supporting five unique modes of attack for over 300 hash types.</li>
+                        <li><span class="bold">Kerbrute:</span> Tool to perform Kerberos pre-authentication bruteforcing, useful for testing Active Directory security.</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="forensics-tools">
+                <div class="tool-category">
+                    <h4>Digital Forensics Tools</h4>
+                    <ul class="tool-list">
+                        <li><span class="bold">Autopsy:</span> Digital forensics platform and graphical interface to The Sleuth Kit and other digital forensics tools.</li>
+                        <li><span class="bold">Volatility:</span> Advanced memory forensics framework for incident response and malware analysis.</li>
+                        <li><span class="bold">FTK Imager:</span> Forensics tool that creates forensic images of computer data without making changes to the original evidence.</li>
+                    </ul>
+                </div>
+                
+                <div class="tool-category">
+                    <h4>Network Forensics</h4>
+                    <ul class="tool-list">
+                        <li><span class="bold">NetworkMiner:</span> Network forensics analysis tool that can detect OS, hostname, and open ports from packet capture files.</li>
+                        <li><span class="bold">Xplico:</span> Network forensic analysis tool that reconstructs application data from captured internet traffic.</li>
+                        <li><span class="bold">CapAnalysis:</span> Web visual tool for information security specialists, system administrators, and everyone who needs to analyze large amounts of captured network traffic.</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="wireless-tools">
+                <div class="tool-category">
+                    <h4>Wireless Security Tools</h4>
+                    <ul class="tool-list">
+                        <li><span class="bold">Aircrack-ng:</span> Complete suite of tools to assess WiFi network security, monitoring, attacking, testing, and cracking.</li>
+                        <li><span class="bold">Kismet:</span> Wireless network detector, sniffer, and intrusion detection system that works with WiFi interfaces.</li>
+                        <li><span class="bold">Wifite:</span> Automated wireless attack tool that simplifies the process of auditing wireless networks.</li>
+                    </ul>
+                </div>
+                
+                <div class="tool-category">
+                    <h4>Bluetooth & RFID Tools</h4>
+                    <ul class="tool-list">
+                        <li><span class="bold">Bluelog:</span> Bluetooth site survey tool that scans for discoverable devices in the area and logs them to a file.</li>
+                        <li><span class="bold">GNU Radio:</span> Free software development toolkit for software-defined radios and signal processing.</li>
+                        <li><span class="bold">Proxmark3:</span> Powerful general-purpose RFID tool used to analyze and clone RFID tags and cards.</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="osint-tools">
+                <div class="tool-category">
+                    <h4>Information Gathering Tools</h4>
+                    <ul class="tool-list">
+                        <li><span class="bold">Maltego:</span> Interactive data mining tool that renders directed graphs for link analysis, ideal for open-source intelligence (OSINT).</li>
+                        <li><span class="bold">theHarvester:</span> Simple tool for gathering emails, subdomains, hosts, employee names, open ports, and banners from different public sources.</li>
+                        <li><span class="bold">Recon-ng:</span> Full-featured web reconnaissance framework written in Python with independent modules, database interaction, and report generation.</li>
+                    </ul>
+                </div>
+                
+                <div class="tool-category">
+                    <h4>Social Media & People Search</h4>
+                    <ul class="tool-list">
+                        <li><span class="bold">Sherlock:</span> Hunt down social media accounts by username across social networks to understand digital footprints.</li>
+                        <li><span class="bold">SpiderFoot:</span> Open-source intelligence automation tool that automatically queries over 100 public data sources.</li>
+                        <li><span class="bold">Creepy:</span> Geolocation OSINT tool that gathers geolocation related information from social networking platforms.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learning Path -->
+    <section id="learning" style="background-color: var(--deep-black);">
+        <div class="container">
+            <h2>Learning Path Roadmap</h2>
+            <p class="lead">A structured approach to learning cybersecurity from beginner to intermediate level. Follow this roadmap to build your skills systematically.</p>
+            
+            <div class="path-container">
+                <div class="path-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Foundation Phase (Months 1-3)</h3>
+                        <p><span class="bold">Networking Fundamentals:</span> Learn how data moves across networks. Understand TCP/IP, OSI model, DNS, HTTP/HTTPS, and basic network architecture. Practice with packet tracer tools.</p>
+                        <p><span class="bold">Operating Systems:</span> Become comfortable with Linux command line and Windows administration. Learn file systems, user permissions, and basic system administration tasks.</p>
+                        <p><span class="bold">Security Concepts:</span> Study the CIA triad, defense in depth, least privilege, and security policies. Understand different types of threats and attacks at a conceptual level.</p>
+                    </div>
+                </div>
+                
+                <div class="path-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Core Skills Phase (Months 4-6)</h3>
+                        <p><span class="bold">Web Technologies:</span> Learn how web applications work—HTML, CSS, JavaScript, databases, and server-side programming concepts. Understand client-server architecture.</p>
+                        <p><span class="bold">Basic Tools:</span> Get hands-on with essential security tools in a controlled lab environment. Start with Wireshark for packet analysis, Nmap for network scanning, and Burp Suite for web testing.</p>
+                        <p><span class="bold">Scripting Basics:</span> Learn Python or Bash scripting for automation. Focus on writing simple scripts to automate security tasks like log analysis or network scanning.</p>
+                    </div>
+                </div>
+                
+                <div class="path-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Specialization Phase (Months 7-9)</h3>
+                        <p><span class="bold">Choose a Domain:</span> Based on your interests, dive deeper into one area: network security, web application security, or system security. Focus on understanding vulnerabilities specific to that domain.</p>
+                        <p><span class="bold">Hands-on Practice:</span> Use platforms like TryHackMe, HackTheBox (starting with easy machines), or PortSwigger Academy to apply your knowledge in realistic but safe environments.</p>
+                        <p><span class="bold">Defense Techniques:</span> Learn how to defend against the attacks you're studying. Understand firewall configuration, intrusion detection systems, secure coding practices, and encryption basics.</p>
+                    </div>
+                </div>
+                
+                <div class="path-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Applied Learning Phase (Months 10-12)</h3>
+                        <p><span class="bold">Capture The Flag (CTF):</span> Participate in beginner CTF competitions to test your skills in a gamified environment. Focus on learning rather than winning.</p>
+                        <p><span class="bold">Documentation:</span> Practice writing clear reports of your findings. This is crucial for professional cybersecurity work—being able to communicate technical issues to non-technical stakeholders.</p>
+                        <p><span class="bold">Community Engagement:</span> Join cybersecurity communities, follow security researchers on social media, read security blogs, and attend virtual conferences to stay current.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cyber Risks & Prevention -->
+    <section id="risks">
+        <div class="container">
+            <h2>Cyber Risks & Prevention</h2>
+            <p class="lead">Understanding real-world threats and how to defend against them is essential. These case studies illustrate common attack patterns and their prevention strategies.</p>
+            
+            <h3>Real Case: Phishing Attack on a University</h3>
+            <p>A university staff member received an email appearing to be from the IT department, asking them to update their credentials due to a "system upgrade." The link led to a convincing fake login page that captured usernames and passwords.</p>
+            <p><span class="bold">How it worked:</span> Attackers used publicly available information to craft personalized emails (spear phishing). They registered a domain similar to the university's (univer5ity.com instead of university.com) and created cloned login pages.</p>
+            <p><span class="bold">Prevention:</span> 
+                <ul class="tool-list">
+                    <li>Verify sender email addresses carefully, especially when asked for credentials</li>
+                    <li>Enable multi-factor authentication so stolen passwords alone aren't enough</li>
+                    <li>Implement email filtering solutions that detect phishing attempts</li>
+                    <li>Conduct regular security awareness training with simulated phishing tests</li>
+                </ul>
+            </p>
+            
+            <h3>Real Case: Ransomware in a Small Business</h3>
+            <p>A local accounting firm had their files encrypted by ransomware after an employee downloaded what appeared to be a client document. The attackers demanded Bitcoin payment for the decryption key.</p>
+            <p><span class="bold">How it worked:</span> The ransomware entered through a malicious email attachment disguised as an invoice. Once opened, it exploited a vulnerability in outdated software to spread through the network, encrypting files on multiple systems.</p>
+            <p><span class="bold">Prevention:</span>
+                <ul class="tool-list">
+                    <li>Maintain regular, isolated backups of critical data (3-2-1 rule: 3 copies, 2 different media, 1 offsite)</li>
+                    <li>Keep all software updated with security patches</li>
+                    <li>Use endpoint protection with ransomware detection capabilities</li>
+                    <li>Restrict user permissions to prevent malware from spreading laterally</li>
+                </ul>
+            </p>
+            
+            <h3>Real Case: SQL Injection on an E-commerce Site</h3>
+            <p>An online retailer's website was compromised through a search box vulnerability, allowing attackers to extract customer data including names, addresses, and hashed passwords.</p>
+            <p><span class="bold">How it worked:</span> Attackers entered specially crafted SQL code into the search field that the website passed directly to the database without validation. This allowed them to extract data and even modify database contents.</p>
+            <p><span class="bold">Prevention:</span>
+                <ul class="tool-list">
+                    <li>Use parameterized queries or prepared statements instead of concatenating user input with SQL commands</li>
+                    <li>Implement proper input validation and sanitization on all user inputs</li>
+                    <li>Apply the principle of least privilege to database accounts</li>
+                    <li>Regularly conduct web application security testing</li>
+                </ul>
+            </p>
+            
+            <h3>Everyday Digital Safety Practices</h3>
+            <p>Beyond organizational defenses, individual habits significantly impact security:</p>
+            <p><span class="bold">Password Management:</span> Use unique, complex passwords for different accounts. Consider a password manager to handle this securely. Enable two-factor authentication wherever available.</p>
+            <p><span class="bold">Software Updates:</span> Regularly update operating systems, applications, and devices. Most updates include security patches for recently discovered vulnerabilities.</p>
+            <p><span class="bold">Public Wi-Fi Caution:</span> Avoid accessing sensitive accounts on public networks. If necessary, use a reputable VPN service to encrypt your connection.</p>
+            <p><span class="bold">Social Media Awareness:</span> Be mindful of what personal information you share publicly, as attackers can use this for social engineering or to answer security questions.</p>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources" style="background-color: var(--deep-black);">
+        <div class="container">
+            <h2>Resources & Practice</h2>
+            <p class="lead">Learning cybersecurity requires hands-on practice in safe environments. These resources provide ethical ways to build your skills.</p>
+            
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <div class="resource-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h3>Learning Platforms</h3>
+                    <p><span class="bold">TryHackMe:</span> Beginner-friendly platform with guided rooms that teach specific skills in a gamified environment. Excellent for absolute beginners.</p>
+                    <p><span class="bold">HackTheBox Academy:</span> Structured learning paths with theoretical content followed by hands-on labs. Great for building solid foundations.</p>
+                    <p><span class="bold">PortSwigger Web Security Academy:</span> Free, high-quality web security training with interactive labs covering OWASP Top 10 vulnerabilities.</p>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon"><i class="fas fa-flag"></i></div>
+                    <h3>CTF Platforms</h3>
+                    <p><span class="bold">PicoCTF:</span> Beginner-friendly CTF platform created by Carnegie Mellon University. Excellent for learning through gamified challenges.</p>
+                    <p><span class="bold">OverTheWire:</span> WarGames-style challenges that start with basic Linux command line skills and progress to more advanced topics.</p>
+                    <p><span class="bold">CTFlearn:</span> Community-driven platform with challenges of varying difficulty across multiple cybersecurity domains.</p>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon"><i class="fas fa-book"></i></div>
+                    <h3>Books & References</h3>
+                    <p><span class="bold">"The Basics of Hacking and Penetration Testing" by Patrick Engebretson:</span> Excellent beginner book that walks through the entire penetration testing process ethically.</p>
+                    <p><span class="bold">"Cybersecurity for Beginners" by Raef Meeuwisse:</span> Provides a comprehensive overview of cybersecurity concepts in accessible language.</p>
+                    <p><span class="bold">OWASP Guides:</span> Free resources from the Open Web Application Security Project, especially the Web Security Testing Guide and Cheat Sheet Series.</p>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon"><i class="fas fa-users"></i></div>
+                    <h3>Communities & Networking</h3>
+                    <p><span class="bold">Discord/Slack Groups:</span> Many cybersecurity communities have Discord or Slack channels where beginners can ask questions and learn from others.</p>
+                    <p><span class="bold">Local Meetups:</span> Check Meetup.com for cybersecurity groups in your area (or virtual meetups).</p>
+                    <p><span class="bold">Twitter Security Community:</span> Follow security researchers, professionals, and organizations for current information and learning opportunities.</p>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 3rem;">Bug Bounty Basics</h3>
+            <p>Bug bounty programs allow ethical researchers to report security vulnerabilities to organizations in exchange for recognition and sometimes monetary rewards. These are legal ways to test security with permission.</p>
+            <p><span class="bold">Getting Started:</span> Begin with platforms like HackerOne, Bugcrowd, or Intigriti that offer structured programs with clear rules of engagement. Always read and follow each program's specific guidelines.</p>
+            <p><span class="bold">Essential Rules:</span>
+                <ul class="tool-list">
+                    <li>Only test systems explicitly listed in the program scope</li>
+                    <li>Never access or modify other users' data</li>
+                    <li>Report vulnerabilities promptly through official channels</li>
+                    <li>Do not disclose vulnerabilities publicly before the organization has fixed them</li>
+                    <li>Understand the difference between bug bounty testing and unauthorized hacking</li>
+                </ul>
+            </p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2>About & Contact</h2>
+            <div class="about-container">
+                <div class="about-image">
+                    <i class="fas fa-user-secret"></i>
+                </div>
+                <div class="about-text">
+                    <h3>Hi, I'm Tamzid</h3>
+                    <p>I'm a cybersecurity student and independent researcher passionate about understanding how digital systems work, how they can be attacked, and—most importantly—how they can be defended. My journey into cybersecurity began not from a desire to break things, but from curiosity about how the technology we rely on every day actually functions at its core.</p>
+                    
+                    <p>As a student, I approach cybersecurity with an ethical mindset focused on protection and education. I believe the best way to defend systems is to understand how attacks work conceptually, then build defenses that address those weaknesses. My learning approach combines formal study with hands-on practice in safe, controlled environments like virtual labs and ethical learning platforms.</p>
+                    
+                    <p>My current focus areas include network security fundamentals, web application vulnerabilities, malware analysis concepts, and cryptography basics. I'm particularly interested in how different security domains interconnect—how a network vulnerability can lead to system compromise, or how weak web application security can expose backend databases.</p>
+                    
+                    <p>When studying security tools and techniques, I always prioritize the ethical implications. I test only systems I own or have explicit permission to assess, and I believe in responsible disclosure when vulnerabilities are discovered. For me, cybersecurity is about building a safer digital world, not finding clever ways to bypass protections.</p>
+                    
+                    <p>This website represents my attempt to organize and share what I'm learning in a way that might help other students beginning their cybersecurity journeys. The field can seem overwhelming at first, but by breaking it down into manageable domains and focusing on foundational concepts, it becomes more approachable.</p>
+                    
+                    <div class="signature">
+                        Tamzid<br>
+                        Cybersecurity Student & Independent Researcher
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="community-invitation">
+                <p>Join the learning community! Connect with other cybersecurity students to share knowledge, ask questions, and grow together in an ethical learning environment.</p>
+            </div>
+            
+            <div class="footer-content">
+                <div class="footer-logo">CyberLearn</div>
+                <div class="footer-links">
+                    <a href="#home">Home</a>
+                    <a href="#basics">Basics</a>
+                    <a href="#domains">Domains</a>
+                    <a href="#tools">Tools</a>
+                    <a href="#learning">Learning Path</a>
+                    <a href="#resources">Resources</a>
+                    <a href="#about">About</a>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2023 CyberLearn. All content created for educational purposes. Cybersecurity knowledge should always be used ethically and legally.</p>
+                <p style="margin-top: 0.5rem;">This website is a student project by Tamzid — exploring security to build better defenses.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Tab Functionality
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+        
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons and contents
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked button
+                btn.classList.add('active');
+                
+                // Show corresponding content
+                const tabId = btn.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
